@@ -1,5 +1,5 @@
 import React from 'react';
-import { CromwellPageType, CromwellBlock } from '@cromwell/core';
+import { CromwellPageType, CromwellBlock, Link } from '@cromwell/core';
 import ProductShowcase from '../modules/ProductShowcase';
 
 const Index: CromwellPageType = (props) => {
@@ -9,6 +9,7 @@ const Index: CromwellPageType = (props) => {
         <div>IndexTemp
             
         HELLO WOORLD1
+        <Link href='/pages/some_page'><a>SomePage</a></Link>
             <CromwellBlock id="1">
                 <div>
                     <p>CromwellBlock 1</p>
