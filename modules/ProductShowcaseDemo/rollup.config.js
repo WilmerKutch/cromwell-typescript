@@ -6,7 +6,8 @@ import commonjs from "@rollup/plugin-commonjs";
 import packageJson from "./package.json";
 
 const files = [
-    'frontend/index.tsx'
+    'frontend/index.tsx',
+    'admin/index.tsx'
 ]
 export default files.map(f => {
     return {
