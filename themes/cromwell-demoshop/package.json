@@ -2,16 +2,16 @@
   "name": "cromwell-demoshop",
   "version": "1.0.0",
   "author": "cromwell",
-  "homepage": "https://github.com/eilrix/cromwell-demoshop#readme",
+  "homepage": "https://github.com/CromwellCMS/Cromwell",
   "license": "ISC",
   "main": "dist",
   "module": "es",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/eilrix/cromwell-demoshop.git"
+    "url": "git+https://github.com/CromwellCMS/Cromwell.git"
   },
   "bugs": {
-    "url": "https://github.com/eilrix/cromwell-demoshop/issues"
+    "url": "https://github.com/CromwellCMS/Cromwell/issues"
   },
   "dependencies": {
     "@apollo/client": "^3.1.2",
