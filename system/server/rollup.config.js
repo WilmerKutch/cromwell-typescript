@@ -1,8 +1,8 @@
 import commonjs from "@rollup/plugin-commonjs";
-import resolve from "@rollup/plugin-node-resolve";
-import autoExternal from "rollup-plugin-auto-external";
+import nodeResolve from "@rollup/plugin-node-resolve";
 import typescript from "rollup-plugin-typescript2";
 import packageJson from './package.json';
+import { resolve } from 'path';
 
 // const external = id => !id.startsWith('\0') && !id.startsWith('.') && !id.startsWith('/');
 const external = id => {
@@ -18,10 +18,10 @@ const external = id => {
 export default [
     {
         // preserveModules: true,
-        input: "./src/server.ts",
+        input: resolve(__dirname, "src/server.ts"),
         output: [
             {
-                file: 'build/server.js',
+                file: resolve(__dirname, 'build/server.js'),
                 // dir: './build',
                 format: "cjs",
             }
@@ -29,7 +29,7 @@ export default [
         external: external,
         plugins: [
             // autoExternal(),
-            resolve(),
+            nodeResolve(),
             commonjs(),
             typescript({
                 tsconfigOverride: {
@@ -42,16 +42,17 @@ export default [
     },
     {
         // preserveModules: true,
-        input: "./src/generator.ts",
+        input: resolve(__dirname, "src/generator.ts"),
+        watch: false,
         output: [
             {
-                file: 'build/generator.js',
+                file: resolve(__dirname, 'build/generator.js'),
                 format: "cjs",
             }
         ],
         external: external,
         plugins: [
-            resolve(),
+            nodeResolve(),
             commonjs(),
             typescript({
                 tsconfigOverride: {
