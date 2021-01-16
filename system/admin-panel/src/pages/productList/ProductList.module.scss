@@ -1,4 +1,4 @@
-@import '../../styles/common.module.scss';
+@import "../../styles/common.module.scss";
 
 .ProductList {
     display: flex;
@@ -7,7 +7,7 @@
     height: 100%;
 }
 
-.productListHeader {
+.listHeader {
     display: flex;
     background: #fff;
     margin-bottom: 13px;
@@ -20,29 +20,25 @@
     }
 }
 
-.productListWrapper {
+.listWrapper {
     min-height: 400px;
     height: 100%;
-    width: 100%;    
+    width: 100%;
 }
 
-.productItem {
+.listItem {
+    @include paper;
+
     display: flex;
     padding: 5px 20px;
     align-items: center;
     border-bottom: 1px solid #ddd;
-    background-color: #fff;
     margin-bottom: 3px;
     transition: 0.3s;
 }
 
-.productItem:hover {
+.listItem:hover {
     background-color: #eee;
-
-}
-
-.productItemBlock {
-    margin-right: 15px;
 }
 
 .list {
@@ -51,11 +47,17 @@
     // border: 1px solid #ddd;
     border-radius: 10px;
     padding-right: 10px;
+    padding-top: 5px;
 }
 
-.pagination {
+.paginationContainer {
     margin-top: 15px;
     width: 100%;
     display: flex;
     justify-content: center;
+}
+
+.pagination {
+    @include paper;
+    padding: 5px 10px;
 }
