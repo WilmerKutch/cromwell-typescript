@@ -9,7 +9,7 @@ const config: Config.InitialOptions = {
     },
     // silent: false,
     testRegex: "/(tests|src)/.*\\.(test|spec)\\.[jt]sx?$",
-    maxConcurrency: 2,
+    maxConcurrency: 1,
     globals: {
         "ts-jest": {
         }
