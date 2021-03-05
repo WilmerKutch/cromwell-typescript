@@ -246,8 +246,8 @@ describe('Product resolver', () => {
 
         const data2 = await getProductById('4');
 
-        expect(!data2.id).toBeTruthy();
-        expect(!data2.slug).toBeTruthy();
+        expect(!data2?.id).toBeTruthy();
+        expect(!data2?.slug).toBeTruthy();
     });
 
 
