@@ -1,19 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { TCmsSettings, TCurrency } from '@cromwell/core';
-
-export class CurrencyDto implements TCurrency {
-    @ApiProperty()
-    tag: string;
-
-    @ApiProperty()
-    title?: string;
-
-    @ApiProperty()
-    symbol?: string;
-
-    @ApiProperty()
-    ratio?: number;
-}
+import { CurrencyDto } from './currency.dto';
 
 export class CmsConfigDto implements TCmsSettings {
     @ApiProperty()
@@ -23,24 +10,42 @@ export class CmsConfigDto implements TCmsSettings {
     protocol?: 'http' | 'https';
 
     @ApiProperty()
-    apiPort: number;
+    apiPort?: number;
 
     @ApiProperty()
-    adminPanelPort: number;
+    adminPanelPort?: number;
 
     @ApiProperty()
-    frontendPort: number;
+    frontendPort?: number;
 
     @ApiProperty()
-    managerPort: number;
+    managerPort?: number;
 
     @ApiProperty()
-    themeName: string;
+    themeName?: string;
 
     @ApiProperty()
     defaultPageSize?: number;
 
     @ApiProperty({ type: [CurrencyDto] })
     currencies?: TCurrency[];
+
+    @ApiProperty()
+    timezone?: number;
+
+    @ApiProperty()
+    language?: string;
+
+    @ApiProperty()
+    favicon?: string;
+
+    @ApiProperty()
+    logo?: string;
+
+    @ApiProperty()
+    headerHtml?: string;
+
+    @ApiProperty()
+    footerHtml?: string;
 }
 
