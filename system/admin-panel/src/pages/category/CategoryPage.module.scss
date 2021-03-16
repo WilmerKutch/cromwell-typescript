@@ -33,7 +33,6 @@
     }
 
     .item {
-        display: block;
         margin-bottom: 20px;
     }
 
@@ -47,9 +46,6 @@
 
     .imageBox {
         @extend .item;
-        display: flex;
-        align-items: center;
-        cursor: pointer;
         border-bottom: 1px solid #999;
     }
 
