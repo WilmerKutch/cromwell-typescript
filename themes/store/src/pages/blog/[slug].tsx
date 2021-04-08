@@ -1,12 +1,13 @@
 import 'quill/dist/quill.snow.css';
 
-import { TCromwellPage, TGetStaticProps, TPost } from '@cromwell/core';
+import { TCromwellPage, TGetStaticProps, TPost, TTag } from '@cromwell/core';
 import { getGraphQLClient, LoadBox, useRouter } from '@cromwell/core-frontend';
 import React, { useEffect, useRef, useState } from 'react';
 
 import Layout from '../../components/layout/Layout';
 import commonStyles from '../../styles/common.module.scss';
 import styles from '../../styles/pages/BlogPost.module.scss';
+import postStyles from '../../components/postCard/PostCard.module.scss';
 
 interface BlogPostProps {
     post?: TPost | undefined;
@@ -15,6 +16,10 @@ interface BlogPostProps {
 const BlogPost: TCromwellPage<BlogPostProps> = (props) => {
     const { post } = props;
     const router = useRouter?.();
+
+    const handleTagClick = (tag: TTag) => {
+
+    }
 
     return (
         <Layout>
@@ -30,6 +35,18 @@ const BlogPost: TCromwellPage<BlogPostProps> = (props) => {
                     )}
                     {post?.mainImage && (
                         <img className={styles.mainImage} src={post.mainImage} />
+                    )}
+                    {post?.tags && (
+                        <div className={postStyles.tagsBlock}>
+                            {post?.tags?.map(tag => {
+                                return (
+                                    <div onClick={() => handleTagClick(tag)} className={postStyles.tag}>{tag?.name}</div>
+                                )
+                            })}
+                        </div>
+                    )}
+                    {post?.title && (
+                        <h1 className={styles.postTitle}>{post?.title}</h1>
                     )}
                     {post?.content && (
                         <div id="quill" dangerouslySetInnerHTML={{
