@@ -19,6 +19,7 @@ export const handleGetFilteredPosts = async (params: TPagedParams<TPost>, filter
                     avatar
                 }
                 mainImage
+                readTime
                 tags {
                     name
                     id
