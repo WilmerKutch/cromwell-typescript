@@ -10,11 +10,11 @@ import styles from '../../styles/pages/Pages.module.scss';
 const PagesGenericPage: TCromwellPage = (props) => {
     return (
         <Layout>
-            <div className={styles.Pages}>
-                <CContainer id="PagesGenericPage" className={commonStyles.content}>
+            <CContainer className={styles.Pages} id="PagesGenericPage">
+                <CContainer id="PagesGenericPage_content" className={commonStyles.content}>
 
                 </CContainer>
-            </div>
+            </CContainer>
         </Layout>
     );
 }
