@@ -33,6 +33,10 @@ export class ProductReview extends BasePageEntity implements TProductReview {
 
     @Field(type => String, { nullable: true })
     @Column({ type: "varchar", nullable: true })
+    userEmail?: string;
+
+    @Field(type => String, { nullable: true })
+    @Column({ type: "varchar", nullable: true })
     userName?: string;
 
     @Field(type => String, { nullable: true })
