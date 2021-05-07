@@ -1,0 +1,55 @@
+@import "../../../styles/common.module.scss";
+
+.watchedtModal {
+    height: 70vh;
+    min-height: 500px;
+    max-height: 100vh;
+    max-width: 100vw;
+    width: 900px;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 10px;
+    outline: none;
+
+    .watched {
+        @include styledScrollBar;
+        background-color: #fff;
+        border-radius: 10px;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        padding: 15px;
+    }
+
+    .closeBtn {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        z-index: 555;
+        @include paper;
+        border-radius: 100%;
+    }
+
+    .checkoutBtn {
+        margin: 15px auto 0;
+    }
+
+    .modalTitle {
+        font-size: 24px;
+        margin: 10px 15px 20px 15px;
+    }
+}
+
+@media screen and (max-width: $mobileBreakpoint) {
+    .watchedtModal {
+        height: 90vh;
+        width: 380px;
+
+        .prductCard {
+            margin: auto;
+        }
+    }
+}

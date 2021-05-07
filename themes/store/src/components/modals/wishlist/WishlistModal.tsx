@@ -7,6 +7,7 @@ import { IconButton } from '@material-ui/core';
 import { Close as CloseIcon } from '@material-ui/icons';
 import { appState } from '../../../helpers/AppState';
 import { useForceUpdate } from '../../../helpers/forceUpdate';
+import { LoadBox } from '../../loadbox/Loadbox';
 import commonStyles from '../../../styles/common.module.scss';
 import { ProductCard } from '../../productCard/ProductCard';
 import Modal from '../baseModal/Modal';
@@ -50,7 +51,7 @@ export const WishlistModal = observer(() => {
 
     useEffect(() => {
         cstore.onWishlistUpdate(() => {
-            const wishlist = cstore.getWishlist()
+            const wishlist = cstore.getWishlist();
             setWishlist(wishlist);
             forceUpdate();
         }, 'WishlistModal');
@@ -67,18 +68,25 @@ export const WishlistModal = observer(() => {
                 <IconButton onClick={handleClose} className={styles.closeBtn}>
                     <CloseIcon />
                 </IconButton>
-                <div className={styles.wishList}>
-                    {wishlist.map((it, i) => {
-                        return (
-                            <ProductCard
-                                attributes={attributes}
-                                key={i}
-                                data={it.product}
-                                variant='list'
-                            />
-                        )
-                    })}
-                </div>
+                {isLoading && (
+                    <LoadBox />
+                )}
+                {!isLoading && (
+                    <div className={styles.wishList}>
+                        <h3 className={styles.modalTitle}>Wishlist</h3>
+                        {[...wishlist].reverse().map((it, i) => {
+                            return (
+                                <ProductCard
+                                    className={styles.prductCard}
+                                    attributes={attributes}
+                                    key={i}
+                                    data={it.product}
+                                    variant='list'
+                                />
+                            )
+                        })}
+                    </div>
+                )}
             </div>
         </Modal>
     )
