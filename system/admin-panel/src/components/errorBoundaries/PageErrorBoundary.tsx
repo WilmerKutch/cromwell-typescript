@@ -1,6 +1,6 @@
 import React from 'react';
 
-class PageErrorBoundary extends React.Component<{}, { hasError: boolean, errorMessage: string }> {
+class PageErrorBoundary extends React.Component<unknown, { hasError: boolean, errorMessage: string }> {
     constructor(props) {
         super(props);
         this.state = { hasError: false, errorMessage: '' };
@@ -26,6 +26,6 @@ class PageErrorBoundary extends React.Component<{}, { hasError: boolean, errorMe
 
         return this.props.children;
     }
-};
+}
 
 export default PageErrorBoundary;
