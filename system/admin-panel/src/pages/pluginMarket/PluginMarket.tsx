@@ -1,32 +1,27 @@
-import { TCCSModuleInfoDto, TPackageCromwellConfig } from '@cromwell/core';
-import { CList, getCentralServerClient, getRestAPIClient } from '@cromwell/core-frontend';
-import React, { Component } from 'react';
+import { getBlockInstance, TCCSModuleInfo, TPackageCromwellConfig } from '@cromwell/core';
+import { CList, getCentralServerClient, getRestAPIClient, TCList } from '@cromwell/core-frontend';
+import { Grid, TextField } from '@material-ui/core';
 import { Skeleton } from '@material-ui/lab';
+import React, { Component } from 'react';
 import { RouteComponentProps } from 'react-router-dom';
+import { debounce } from 'throttle-debounce';
 
+import MarketItem, { ListItemProps } from '../../components/market/MarketItem';
+import MarketModal from '../../components/market/MarketModal';
+import Modal from '../../components/modal/Modal';
 import Pagination from '../../components/pagination/Pagination';
 import { toast } from '../../components/toast/toast';
-import Modal from '../../components/modal/Modal';
-import { listPreloader } from '../../components/SkeletonPreloader';
-import styles from './PluginMarket.module.scss';
 import commonStyles from '../../styles/common.module.scss';
-import PluginMarketItem from './PluginMarketItem';
-import PluginModal from './PluginModal';
-
-
-export type ListItemProps = {
-    installedPlugins: TPackageCromwellConfig[];
-    open: (info: TCCSModuleInfoDto) => any;
-    install: (info: TCCSModuleInfoDto) => Promise<boolean>;
-}
+import styles from './PluginMarket.module.scss';
 
 export default class PluginMarket extends Component<Partial<RouteComponentProps>, {
     installedPlugins: TPackageCromwellConfig[];
     isLoading: boolean;
-    openedPlugin?: TCCSModuleInfoDto;
+    openedPlugin?: TCCSModuleInfo;
 }> {
 
     private listId = 'plugin_market';
+    private filterInput: { search?: string } = {}
 
     constructor(props) {
         super(props);
@@ -60,16 +55,15 @@ export default class PluginMarket extends Component<Partial<RouteComponentProps>
         }
     }
 
-
     public loadList = async (props) => {
-        return getCentralServerClient().getPluginList(props);
+        return getCentralServerClient().getPluginList(props, this.filterInput);
     }
 
-    public openPlugin = (info: TCCSModuleInfoDto) => {
+    public openPlugin = (info: TCCSModuleInfo) => {
         this.setState({ openedPlugin: info });
     }
 
-    public installPlugin = async (info: TCCSModuleInfoDto): Promise<boolean> => {
+    public installPlugin = async (info: TCCSModuleInfo | TPackageCromwellConfig): Promise<boolean> => {
         let success = false;
         try {
             success = await getRestAPIClient().installPlugin(info.name);
@@ -86,21 +80,37 @@ export default class PluginMarket extends Component<Partial<RouteComponentProps>
         return success;
     }
 
+    private resetList = () => {
+        const list = getBlockInstance<TCList>(this.listId)?.getContentInstance();
+        list?.clearState();
+        list?.init();
+    }
+
+    private handleFilterInput = debounce(400, () => {
+        this.resetList();
+    });
+
     render() {
         return (
             <div className={styles.PluginMarket}>
-                {this.state.isLoading && Array(4).fill(1).map((it, index) => {
-                    return (
-                        <Skeleton key={index} variant="rect" height="388px" width="300px" style={{ margin: '0 10px 20px 10px' }} > </Skeleton>
-                    )
-                })}
+                <div className={styles.listHeader}>
+                    <TextField
+                        className={styles.filterItem}
+                        placeholder="Search"
+                        onChange={(event) => {
+                            this.filterInput.search = event.target.value;
+                            this.handleFilterInput();
+                        }}
+                    />
+                </div>
+                {this.state.isLoading && preloader}
                 {!this.state.isLoading && (
-                    <CList<TCCSModuleInfoDto, ListItemProps>
+                    <CList<TCCSModuleInfo, ListItemProps>
                         className={styles.listWrapper}
                         id={this.listId}
-                        ListItem={PluginMarketItem}
+                        ListItem={MarketItem}
                         listItemProps={{
-                            installedPlugins: this.state?.installedPlugins ?? [],
+                            installedModules: this.state?.installedPlugins ?? [],
                             install: this.installPlugin,
                             open: this.openPlugin,
                         }}
@@ -114,7 +124,7 @@ export default class PluginMarket extends Component<Partial<RouteComponentProps>
                         }}
                         elements={{
                             pagination: Pagination,
-                            preloader: listPreloader
+                            preloader: preloader
                         }}
                     />
                 )}
@@ -125,8 +135,8 @@ export default class PluginMarket extends Component<Partial<RouteComponentProps>
                     onClose={() => this.setState({ openedPlugin: undefined })}
                 >
                     {this.state.openedPlugin && (
-                        <PluginModal
-                            installedPlugins={this.state?.installedPlugins ?? []}
+                        <MarketModal
+                            installedModules={this.state?.installedPlugins ?? []}
                             install={this.installPlugin}
                             data={this.state.openedPlugin}
                         />
@@ -136,3 +146,13 @@ export default class PluginMarket extends Component<Partial<RouteComponentProps>
         )
     }
 }
+
+const preloader = (<div className={styles.listContainer}>
+    {Array(4).fill(1).map((it, index) => {
+        return (
+            <Grid key={index} item xs={6} lg={4} className={styles.listItem}>
+                <Skeleton variant="rect" height="388px" width="100%" style={{ margin: '0 10px 20px 10px' }} > </Skeleton>
+            </Grid>
+        )
+    })}
+</div>);

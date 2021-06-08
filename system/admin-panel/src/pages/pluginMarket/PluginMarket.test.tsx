@@ -1,5 +1,5 @@
 import React from 'react';
-import { TPackageCromwellConfig, TPagedList, TCCSModuleInfoDto } from '@cromwell/core';
+import { TPackageCromwellConfig, TPagedList, TCCSModuleInfo } from '@cromwell/core';
 import loadable from '@loadable/component';
 
 const testDataAll: TPackageCromwellConfig[] = [
@@ -27,7 +27,7 @@ jest.mock('@cromwell/core-frontend', () => {
         },
         CList: (props: any) => {
             const Comp = loadable(async () => {
-                const items: TPagedList<TCCSModuleInfoDto> = await props.loader();
+                const items: TPagedList<TCCSModuleInfo> = await props.loader();
                 const ListItem = props.ListItem;
                 return () => (
                     <div>
@@ -39,6 +39,7 @@ jest.mock('@cromwell/core-frontend', () => {
             });
             return <Comp />;
         },
+        CGallery: () => <></>,
     }
 });
 
