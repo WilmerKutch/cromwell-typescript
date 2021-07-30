@@ -1,6 +1,6 @@
 @import "../../../styles/common.module.scss";
 
-.watchedtModal {
+.watchedModal {
     height: 70vh;
     min-height: 500px;
     max-height: 100vh;
@@ -41,15 +41,20 @@
         font-size: 24px;
         margin: 10px 15px 20px 15px;
     }
+
+    .productCard {
+        margin-bottom: 15px;
+    }
 }
 
 @media screen and (max-width: $mobileBreakpoint) {
-    .watchedtModal {
+    .watchedModal {
         height: 90vh;
         width: 380px;
 
-        .prductCard {
+        .productCard {
             margin: auto;
+            margin-bottom: 15px;
         }
     }
 }

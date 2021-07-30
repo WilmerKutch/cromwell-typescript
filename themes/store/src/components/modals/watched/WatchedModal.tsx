@@ -65,7 +65,7 @@ export const WatchedModal = observer(() => {
             onClose={handleClose}
             blurSelector={"#CB_root"}
         >
-            <div className={clsx(styles.watchedtModal)}>
+            <div className={clsx(styles.watchedModal)}>
                 <IconButton onClick={handleClose} className={styles.closeBtn}>
                     <CloseIcon />
                 </IconButton>
@@ -78,7 +78,7 @@ export const WatchedModal = observer(() => {
                         {[...list].reverse().map((it, i) => {
                             return (
                                 <ProductCard
-                                    className={styles.prductCard}
+                                    className={styles.productCard}
                                     attributes={attributes}
                                     key={i}
                                     data={it.product}
