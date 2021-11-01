@@ -11,7 +11,9 @@ export class AttributeMeta extends BaseEntityMeta {
     @Column({ type: "int" })
     entityId: number;
 
-    @ManyToOne(() => Attribute, entity => entity.metaRecords)
+    @ManyToOne(() => Attribute, entity => entity.metaRecords, {
+        onDelete: "CASCADE"
+    })
     @JoinColumn({ name: "entityId" })
     entity?: Attribute;
 }
