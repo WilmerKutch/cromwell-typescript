@@ -17,6 +17,18 @@
     align-items: center;
 }
 
+.notFoundPage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.notFoundText {
+    font-size: 25px;
+    font-weight: 500;
+}
+
 .headerLeft {
     display: flex;
     align-items: center;
