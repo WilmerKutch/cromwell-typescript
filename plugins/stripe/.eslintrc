@@ -13,7 +13,8 @@
         "@typescript-eslint/no-namespace": "off",
         "@typescript-eslint/explicit-module-boundary-types": "off",
         "no-console": ["warn", { "allow": ["warn", "error"] }],
-        "@typescript-eslint/no-var-requires": 0
+        "@typescript-eslint/no-var-requires": 0,
+        "@typescript-eslint/no-explicit-any": "off"
     },
     "env": {
         "node": true

@@ -27,7 +27,7 @@ describe('createPayment action', () => {
     it("creates test payment", async () => {
         const option = await createPayment({
             cart: [
-                { product: { name: 'test1', id: 'test1', price: 10 } }
+                { product: { name: 'test1', id: 1, price: 10 } }
             ],
             cancelUrl: 'http://example.org/test1',
             successUrl: 'http://example.org/test2',
