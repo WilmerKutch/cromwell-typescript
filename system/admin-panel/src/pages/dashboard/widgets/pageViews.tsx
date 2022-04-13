@@ -1,23 +1,27 @@
-import React, { useEffect } from "react"
+import React from "react"
 import { useDashboard } from "../../../hooks/useDashboard"
+import { WidgetPanel } from "./widgetPanel"
 
-export const PageViewsWidget = () => {
+export const PageViewsWidget = ({
+  isEditing = false,
+  id = "pageViews"
+}) => {
   const  { stats, isLoadingStats, getStats } = useDashboard()
 
-  useEffect(() => {
-    getStats()
-  },[])
-
   return (
-    <div key="pageViews" className="bg-white rounded-xl shadow-md w-full p-4">
-      <div className="">
-          <div className="h-6 w-6" style={{ backgroundImage: 'url(/admin/static/dashboard-views.png)' }}></div>
-          <div className={"" + ' draggableCancel'}>
-              <h3 className="font-bold block">Page views</h3>
-              <p className={`${isLoadingStats ? "animate-pulse" : ""}`} id="pageViews">{stats?.pageViews ?? 0}</p>
-              <p className="">For {stats?.pages ?? 0} pages</p>
+    <WidgetPanel isEditing={isEditing} id={id}>
+      <div className="grid grid-cols-3 md:grid-cols-3">
+          <div className="bg-cover mx-auto h-12 w-12 self-center" style={{ backgroundImage: 'url(/admin/static/dashboard-views.png)' }}></div>
+          <div className={"col-span-2" + ' draggableCancel'}>
+              <h3 className="block">Page views</h3>
+              <p className={`${isLoadingStats ? "animate-pulse w-full rounded-md h-6 bg-gray-200" : "font-bold text-2xl"}`} id="pageViews">
+                {isLoadingStats ? "" : stats?.pageViews }
+              </p>
+              <p className={`${isLoadingStats ? "animate-pulse w-full rounded-md h-6 bg-gray-200" : ""} text-xs text-gray-500`}>
+                {!isLoadingStats && <span>for {stats?.pages ?? 0} pages</span> }
+              </p>
           </div>
       </div>
-  </div>
+    </WidgetPanel>
   )
 }
